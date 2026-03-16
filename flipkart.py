@@ -61,7 +61,7 @@ if st.session_state.cart:
         col[2].write(item[2])
         col[3].write(item[3])
         col[4].write(item[4])
-        subtotal += total
+        subtotal += item[4]
         if col[5].button("Remove",key=i):
             #restore stock
             product_index = item[0]
