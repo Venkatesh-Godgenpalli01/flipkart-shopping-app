@@ -69,3 +69,31 @@ if st.session_state.cart:
             st.session_state.cart.pop(i)
             st.rerun()
     st.divider()
+# ---------------- BILL CALCULATION ----------------
+    discount = 0
+    if subtotal > 50000:
+        discount = subtotal * 0.10
+
+    gst = (subtotal - discount) * 0.18
+    final_amount = subtotal - discount + gst
+
+    st.markdown(f"**Subtotal:** ₹ {subtotal:.2f}")
+    st.markdown(f"**Discount (10% if subtotal > 50000):** -₹ {discount:.2f}")
+    st.markdown(f"**GST (18%):** ₹ {gst:.2f}")
+
+    st.markdown(f"## 💰 Final Payable Amount: ₹ {final_amount:.2f}")
+
+    if st.button("🗑 Clear Cart"):
+
+        # Restore all stock
+        for item in st.session_state.cart:
+            product_index = item[0]
+            st.session_state.products[product_index][2] += item[3]
+
+        st.session_state.cart = []
+
+        st.success("Cart Cleared Successfully")
+        st.rerun()
+
+else:
+    st.info("🛒 Cart is empty")
